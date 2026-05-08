@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#3b82f6">
+  <meta name="description" content="インディーゲーム開発者や学生向けに、ランダムなゲームアイデア（ジャンル、メカニクス、テーマ）を提案するWebアプリ">
+  <title>ゲームアイデアルーレット | game-idea-roulette</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;" aria-hidden="true"></svg>
+
+<div class="container">
+  <header>
+    <h1>🎲 ゲームアイデアルーレット</h1>
+    <p>ランダムにゲームアイデアを生成</p>
+  </header>
+
+  <div class="panel">
+    <h2>🎮 ゲームアイデア</h2>
+    <div class="idea-display">
+      <div class="category" id="ideaCategory">ジャンル</div>
+      <div class="value" id="ideaValue">---</div>
+      <div class="description" id="ideaDescription">ここにアイデアが表示されます</div>
+    </div>
+    <div class="controls">
+      <button id="generateBtn" class="btn-primary">🎲 アイデアを生成</button>
+      <button id="favoriteBtn" class="btn-outline">❤️ お気に入りに保存</button>
+      <button id="shareBtn" class="btn-accent">📤 共有</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 data-icon="📚">❤️ お気に入りアイデア</h2>
+    <div id="favoritesList"></div>
+  </div>
+
+  <div class="panel lists-panel">
+    <div class="list-item" data-icon="🏷️">
+      <h3>ジャンル</h3>
+      <ul id="genreList"></ul>
+      <div class="input-group">
+        <input type="text" id="genreInput" placeholder="新しいジャンルを追加">
+        <button id="genreAddBtn" class="btn-outline">追加</button>
+      </div>
+    </div>
+    <div class="list-item" data-icon="⚙️">
+      <h3>メカニクス</h3>
+      <ul id="mechanicList"></ul>
+      <div class="input-group">
+        <input type="text" id="mechanicInput" placeholder="新しいメカニクスを追加">
+        <button id="mechanicAddBtn" class="btn-outline">追加</button>
+      </div>
+    </div>
+    <div class="list-item" data-icon="🎨">
+      <h3>テーマ</h3>
+      <ul id="themeList"></ul>
+      <div class="input-group">
+        <input type="text" id="themeInput" placeholder="新しいテーマを追加">
+        <button id="themeAddBtn" class="btn-outline">追加</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Donation Button -->
+  <div class="donation-panel">
+    <button id="donateBtn" class="btn-donate">
+      ☕ Buy Me a Coffee
+    </button>
+    <p class="donation-text">このアプリが役に立ったら、コーヒー一杯程度の支援をお願いします</p>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
